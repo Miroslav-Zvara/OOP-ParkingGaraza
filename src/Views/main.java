@@ -72,7 +72,11 @@ public class main {
 		garaza.ispisiKorisnike();
 			
 		System.out.print("Unesite ID korisnika: ");
-		int korisnik_id = Integer.parseInt(skener.nextLine().trim());
+		
+		String linija = skener.nextLine().trim();
+		if (linija == null || linija.isBlank()) linija = "0";
+		int korisnik_id = Integer.parseInt(linija);
+		
 		korisnik k = garaza.pronadjiKorisnika(korisnik_id);
 			
 		if (k != null) trenutniKorisnik = k;
@@ -91,7 +95,9 @@ public class main {
 		System.out.println("3. Motocikl");
 			
 		System.out.print("Unesite opciju: ");
-		int izbor = Integer.parseInt(skener.nextLine().trim());
+		String linija = skener.nextLine().trim();
+		if (linija == null || linija.isBlank()) linija = "1";
+		int izbor = Integer.parseInt(linija);
 			
 		switch(izbor) {
 		case 1: tip = "Automobil"; break;
@@ -126,10 +132,14 @@ public class main {
 		registracija = skener.nextLine();
 			
 		System.out.print("Unesite sprat: ");
-		sprat = Integer.parseInt(skener.nextLine().trim());
+		String linija = skener.nextLine().trim();
+		if (linija == null || linija.isBlank()) linija = "1";
+		sprat = Integer.parseInt(linija);
 			
 		System.out.print("Unesite broj mesta: ");
-		broj_mesta = Integer.parseInt(skener.nextLine().trim());
+		String linija2 = skener.nextLine().trim();
+		if (linija2 == null || linija2.isBlank()) linija2 = "1";
+		broj_mesta = Integer.parseInt(linija2);
 			
 		vozilo v = garaza.pronadjiVozilo(registracija);
 		parking_mesto p = garaza.pronadjiMesto(sprat, broj_mesta);
@@ -166,7 +176,9 @@ public class main {
 		while (radi) {
 			prikaziMeni();
 			System.out.print("Unesite opciju: ");
-			int izbor = Integer.parseInt(skener.nextLine().trim());
+			String linija = skener.nextLine().trim();
+			if (linija == null || linija.isBlank()) linija = "0";
+			int izbor = Integer.parseInt(linija);
 
 			switch (izbor) {
 			case 1:

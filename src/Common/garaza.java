@@ -113,4 +113,107 @@ public class garaza {
 			
 		return rezultat;
 	}
+
+	//METODA ZA DODAVANJE KORISNIKA
+	
+	public korisnik dodajKorisnika(String ime, String prezime, String email, String telefon) {
+		korisnik k = new korisnik(korisnici.size());
+		k.inputData(ime, prezime, email, telefon);
+		korisnici.add(k);
+		return k;
+	}
+		
+		
+	//METODE ZA UPRAVLJANJE VOZILIMA
+		
+	public vozilo dodajVozilo(String tip_vozila, String registracija, int uuid_vlasnika) {
+		vozilo v = null;
+			
+		if (tip_vozila == null || tip_vozila.isBlank()) throw new IllegalArgumentException("Tip vozila mora biti izabran.");
+			
+		v = pronadjiVozilo(registracija);
+		if (v != null) {
+			throw new IllegalArgumentException("Vozilo pod ovom registracijom vec postoji.");
+		}
+			
+			
+		switch(tip_vozila) {
+		case "Automobil":
+			v = new automobil(registracija, uuid_vlasnika);
+			break;
+		case "Kombi":
+			v = new kombi(registracija, uuid_vlasnika);
+			break;
+		case "Motocikl":
+			v = new motocikl(registracija, uuid_vlasnika);
+			break;
+		default:
+			throw new IllegalArgumentException("Tip vozila nije validan.");
+		}
+			
+		vozila.add(v);
+		return v;
+	}
+		
+	public void ukloniVozilo(String registracija) {
+		//Ukloni vozilo iz liste vozila
+		vozilo v = pronadjiVozilo(registracija);
+		if (v == null) throw new IllegalArgumentException("Vozilo ne postoji.");
+			
+		vozila.remove(vozila.indexOf(v));
+			
+		//Oslobodi zauzeto parking mesto
+		int[] rezultat = pronadjiMestoVozila(registracija);
+		parking_mesto p = null;
+		if (rezultat[0] != -1 && rezultat[1] != -1) {
+			p = pronadjiMesto(rezultat[0], rezultat[1]);
+			if (p != null) p.setStatus_zauzetosti(false);
+		}
+
+		//Oznaci kartu kao neaktivnu
+		parking_karta pk = pronadjiAktivnuKartuVozila(registracija);
+		if (pk != null) {
+			pk.deaktiviraj();
+		}
+	}
+		
+		
+	//METODE ZA UPRAVLJANJE MESTIMA
+		
+	public parking_mesto dodajMesto(int sprat, int broj_mesta, String tip_mesta) {
+			
+		//Proveri da li mesto postoji
+		if (pronadjiMesto(sprat,broj_mesta) != null) {
+			throw new IllegalArgumentException("Mesto vec postoji.");
+		}
+			
+		//Dodaj mesto
+		parking_mesto novo = new parking_mesto(sprat,broj_mesta,tip_mesta);
+		mesta.add(novo);
+		return novo;
+	}
+		
+	public void ukloniMesto(int sprat, int broj_mesta) {
+		//Proveri da li mesto postoji
+		parking_mesto p = pronadjiMesto(sprat,broj_mesta);
+		if (p == null) return;
+			
+		//Deaktiviraj aktivne karte
+		parking_karta pk = pronadjiAktivnuKartuMesta(p);
+		if (pk != null) {
+			pk.setAktivna(false);
+		}
+			
+		//Ukloni mesto
+		mesta.remove(mesta.indexOf(p));
+	}
+		
+	//METODE ZA UPRAVLJANJE KARTAMA
+		
+	public parking_karta dodajKartu() {
+		parking_karta nova = new parking_karta(karte.size());
+		karte.add(nova);
+		return nova;
+	}
+		
 }

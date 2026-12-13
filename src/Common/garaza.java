@@ -215,5 +215,68 @@ public class garaza {
 		karte.add(nova);
 		return nova;
 	}
+
+	
+	//PARKIRANJE VOZILA
+	
+	public void parkirajVoziloNaMesto(vozilo v, parking_mesto p) {
+		if (v == null) throw new IllegalArgumentException("Vozilo ne postoji.");
+		if (p == null) throw new IllegalArgumentException("Mesto ne postoji.");
 		
+		//Proveri da li je mesto zauzeto
+		if (p.isStatus_zauzetosti()) {
+			throw new IllegalArgumentException("Parking mesto je vec zauzeto.");
+		}
+		
+		//Proveri da li je to vozilo vec negde parkirano.
+		int[] rezultat = pronadjiMestoVozila(v.getRegistracija());
+		if (rezultat[0] != -1 && rezultat[1] != -1) {
+			throw new IllegalArgumentException("Vozilo je vec parkirano na drugom mestu.");
+		}
+		
+		if (!v.odrediTipMesta().equals(p.getTip_mesta())) {
+			throw new IllegalArgumentException("Neispravan tip mesta za vozilo.");
+		}
+		
+		//Dodaj vozilo
+		vozilo v_provera = pronadjiVozilo(v.getRegistracija());
+		if (v_provera == null) {
+			vozila.add(v);
+		}
+		
+		p.setStatus_zauzetosti(true);
+		
+		//Evidentiraj kartu
+		parking_karta pk = dodajKartu();
+		pk.aktiviraj(v, p);
+	}
+	
+	public void ukloniVoziloSaMesta(String registracija) {
+		
+		//Proveri da li se vozilo nalazi u garazi
+		int[] rezultat = pronadjiMestoVozila(registracija);
+		if (rezultat[0] == -1 && rezultat[1] == -1) {
+			throw new IllegalArgumentException("Vozilo se ne nalazi u garazi.");
+		}
+		
+		//Proveri da li vraceno parking mesto postoji
+		parking_mesto p = pronadjiMesto(rezultat[0], rezultat[1]);
+		if (p == null) {
+			throw new IllegalArgumentException("Mesto nije pronadjeno.");
+		}
+		
+		//Ukloni vozilo sa parking mesta
+		vozilo v = pronadjiVozilo(registracija);
+		if (v==null) {
+			throw new IllegalArgumentException("Vozilo ne postoji.");
+		}
+		
+		p.setStatus_zauzetosti(false);
+		
+		//Oznaci kartu kao neaktivnu
+		parking_karta pk = pronadjiAktivnuKartuVozila(registracija);
+		if (pk != null) {
+			pk.deaktiviraj();
+		}
+	}
 }

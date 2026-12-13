@@ -54,4 +54,63 @@ public class garaza {
 			System.out.println(pk);
 		}
 	}
+	
+	//METODE ZA PRONALAZENJE
+	
+	public vozilo pronadjiVozilo(String reg) {
+		for (vozilo v : vozila) {
+			if (v.getRegistracija().equals(reg)) {
+				return v;
+			}
+		}
+		return null;
+	}
+		
+	public parking_mesto pronadjiMesto(int sprat, int broj) {
+		for (parking_mesto p : mesta) {
+			if (p.getBroj_mesta() == broj && p.getSprat() == sprat) {
+				return p;
+			}
+		}
+		return null;
+	}
+		
+	public int[] pronadjiMestoVozila(String registracija) {
+		int[] rezultat = new int[2];
+		rezultat[0] = -1;
+		rezultat[1] = -1;
+			
+		parking_karta pk = pronadjiAktivnuKartuVozila(registracija);
+		if (pk == null) return rezultat;
+		rezultat = pk.getParkingMesto();
+			
+		return rezultat;
+	}
+		
+	public parking_karta pronadjiAktivnuKartuVozila(String registracija) {
+		for (parking_karta pk : karte) {
+				
+				
+			if (!pk.isAktivna()) continue;
+			if (!pk.getRegistracija().equals(registracija)) continue;
+				
+				
+			return pk;
+		}
+		return null;
+	}
+		
+	public parking_karta pronadjiAktivnuKartuMesta(parking_mesto p) {
+		parking_karta rezultat = null;
+			
+		for (parking_karta pk : karte) {
+			int[] pk_mesto = pk.getParkingMesto();
+				
+			if (pk_mesto[0] != p.getSprat() || pk_mesto[1] != p.getBroj_mesta()) continue;
+			if (!pk.isAktivna()) continue;
+			rezultat = pk;
+		}
+			
+		return rezultat;
+	}
 }

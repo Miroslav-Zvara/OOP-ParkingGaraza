@@ -57,6 +57,15 @@ public class garaza {
 	
 	//METODE ZA PRONALAZENJE
 	
+	public korisnik pronadjiKorisnika(int id) {
+		for (korisnik k : korisnici) {
+			if (k.getUuid() == id) {
+				return k;
+			}
+		}
+		return null;
+	}
+	
 	public vozilo pronadjiVozilo(String reg) {
 		for (vozilo v : vozila) {
 			if (v.getRegistracija().equals(reg)) {
